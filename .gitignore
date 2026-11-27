@@ -19,7 +19,8 @@
 # host ~/.claude mount target.
 .adlc-artifacts/
 
-.claude
+/.claude/*
+!/.claude/skills/
 
 # IDE settings
 .idea/
