@@ -17,9 +17,9 @@ building: the test project references almost all ~100 projects, so a plain
    `--no-dependencies` (it builds that project and reuses the existing
    outputs of its references):
    ```bash
-   dotnet build Core/AlertManager.Services --no-dependencies
-   dotnet build Web/AlertManager.Api --no-dependencies        # if a controller changed
-   dotnet build Tests/MspProcess.Tests --no-dependencies
+   dotnet build Core/AlertManager.Services --no-dependencies -p:RunAnalyzers=false
+   dotnet build Web/AlertManager.Api --no-dependencies -p:RunAnalyzers=false   # if a controller changed
+   dotnet build Tests/MspProcess.Tests --no-dependencies -p:RunAnalyzers=false
    ```
    A project that changed but is not listed stays stale; list every one.
    If a build reports a missing type or member from a reference, that
@@ -34,6 +34,21 @@ building: the test project references almost all ~100 projects, so a plain
 
 Never use broad filters (`~Verification`, `~Autotask`, `~ConnectWise`) in
 the inner loop: they pull in 1800+ tests.
+
+Measured on 2026-11-27 (8 cores, warm compiler server):
+| Step | Time |
+|---|---|
+| one integration project, `--no-dependencies` | 5-7 s |
+| `Core/AlertManager.Services`, analyzers on / off | 24 s / 19 s |
+| `Tests/MspProcess.Tests` when a test file changed (analyzers off) | ~85 s |
+| `Tests/MspProcess.Tests` when only prod code changed | seconds (ref assemblies unchanged, no recompile) |
+| `dotnet test --no-build` with a 700-test filter | ~45 s |
+
+So: in the inner loop add `-p:RunAnalyzers=false` (StyleCop is enforced by
+CI/SonarQube and by the gate build). Batch test-file edits into one
+compile of the test project - it is the most expensive step. A change to a
+public signature in a referenced project forces the test project to
+recompile; private/body changes do not.
 
 ## Gate (once, before asking to commit)
 
@@ -68,6 +83,12 @@ apps. Keep the user's backend (`AlertManager.Api` on :5000) and frontend
   `dotnet build-server shutdown` only when no build is running.
 - Do not start a second build or test run while one is running; wait for
   the first to finish.
+- Do not build or test while a multi-agent review is running: 25 agents
+  grepping five worktrees made builds 5-10x slower.
+- Search with `git grep -n X -- '<path glob>'`, never `grep -r` from a repo
+  root: a `grep -r` over `mspprocess-ui` (node_modules) ran 27 minutes and
+  slowed every build. Check `ps -eo pid,etime,pcpu,args --sort=-pcpu` when
+  builds are slow and kill orphaned greps left by stopped agents.
 
 ## Report
 

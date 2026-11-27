@@ -1,0 +1,208 @@
+pr	head_commit	location	finding
+8015	1006288394	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:105	🟡 Verification history loses company data
+8015	1006288394	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:273	🔍 Duplicate contact reads for Syncro mobile
+8014	c99a051085	.github/workflows/codeql.yml:75	🔍 Hand-written migrations leave scan coverage
+8013	6cb096a4a2	.github/workflows/auto-pr-body.yml:23	🔍 Runner access needs a smoke test
+8013	6cb096a4a2	.github/workflows/kb-refresh.yml:36	🔍 Scheduled refresh uses a different branch
+8012	ab7204548c	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/BookingLinkAdminService.cs:358	🔍 Missing refusal trace in preview QA
+8012	ab7204548c	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/ReadableLinkEligibility.cs:183	🔍 Team preview conflates refusal reasons
+8012	ab7204548c	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/ServiceCollectionExtensions.cs:61	🔍 Stale generated service index
+8011	1006288394	Web/AlertManager.Api/Controllers/VerificationsController.cs:103	🔴 Long CRM names block verification sends
+8011	47787cc040	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:108	🟡 Missing companies on verification records
+8011	1006288394	Integrations/AlertManager.Integrations.Autotask/AutotaskIntegrationRepository.cs:1618	🟡 Autotask contact 404s treated as outages
+8011	47787cc040	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:261	🔍 Different inputs to Autotask recipient matching
+8010	85bc41dbf8	Core/AlertManager.Services/Generic/GenericSourceService_Function.cs:131	🔍 First-run compatibility during rollout
+8010	85bc41dbf8	Tests/MspProcess.Tests/GenericRunner/GenericRunnerCredentialMergeTests.cs:76	🔍 Autotask merge test needs configuration
+8010	85bc41dbf8	Core/AlertManager.Services/Generic/GenericSourceService_Function.cs:131	🔍 Stale App Bot runtime documentation
+8010	85bc41dbf8	Tests/MspProcess.Tests/GenericRunner/GenericRunnerFunctionsLoggingTests.cs:124	🔍 Unclosed logging-test database connections
+8009	c047846ee3	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:58	🔴 Selected-contact-only code sends fail
+8009	c047846ee3	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:332	🟡 Email sends consume SMS quota
+8009	c047846ee3	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:114	🟡 Code confirmation extends send limits
+8009	c047846ee3	Core/AlertManager.Services/VerificationServices/EuvSendGuard.cs:172	🔍 Selected-contact outages reported as mismatches
+8009	fbc82cd517	Tests/MspProcess.Tests/VerificationServices/VerificationsControllerSendGateTests.cs:229	🔍 ServiceNow test omits the recipient
+8009	fbc82cd517	Core/AlertManager.Services/ServiceCollectionExtensions.cs:360	🔍 Generated verification indexes are stale
+8008	50b7533325	Core/AlertManager.Services/Integrations/MicrosoftResetPasswordGdapIntegrationService.cs:206	🔴 Skipped secret rotation after reauthorization
+8008	50b7533325	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:1608	🔴 Running deployments miss secret rotation
+8008	50b7533325	Core/AlertManager.Services/Integrations/Microsoft/MicrosoftResetPasswordAppSecretService.cs:41	🔍 Shared-vault reads before migration
+8008	8a7ccfedc6	Core/AlertManager.Services/Integrations/Microsoft/MicrosoftResetPasswordAppSecretService.cs:71	🔍 Rollback gap for new connections
+8008	50b7533325	Web/AlertManager.Api/Controllers/MicrosoftResetPasswordGdapIntegrationsController.cs:51	🔍 Missing generated secret-rotation entries
+8008	8a7ccfedc6	Tests/MspProcess.Tests/SecureAgentServices/IdentityManagmentIntegrationCredentialsServiceTests.cs:153	🔍 Classic assertions in Entra tests
+8007	1d0c826403	Azure/MspProcess.Functions.GenericRunner/Functions.cs:169	🔴 CRM-linked sources created but never run
+8007	8a2c277cef	Core/AlertManager.Services/Generic/GenericSourceService_Function.cs:122	🔍 First-run rollout ordering gap
+8007	8a2c277cef	Tests/MspProcess.Tests/GenericRunner/GenericRunnerCredentialMergeTests.cs:72	🔍 Key Vault dependency in merge test
+8007	8a2c277cef	Core/AlertManager.Services/Generic/GenericSourceService_Function.cs:122	🔍 Outdated App Bot runtime guide
+8006	73155d177e	Core/AlertManager.Services/PsaContacts/PsaContactsService.cs:835	🔴 Allowed contacts return HTTP 403
+8006	73155d177e	Tests/MspProcess.Tests/PsaContacts/GetContactCompanyRestrictionTests.cs:80	🔍 Contact denial lacks HTTP coverage
+8004	bdee4de6a0	Core/AlertManager.Services/PsaContacts/PsaContactsService.cs:832	🔴 Authorized contacts rejected across five integrations
+8004	bdee4de6a0	Core/AlertManager.Services/PsaContacts/PsaContactsService.cs:832	🔴 Wrong IDs block allowed Entra contacts
+8004	bdee4de6a0	Core/AlertManager.Services/PsaContacts/PsaContactsService.cs:832	🟡 Secondary departments block Freshservice contact details
+8004	bdee4de6a0	Core/AlertManager.Services/PsaContacts/PsaContactsService.cs:831	🔍 CallScribe shares the contact detail check
+8003	7bc0284501	Tests/MspProcess.Tests/VerificationServices/VerificationsControllerSendGateTests.cs:182	🔍 Earlier rejection of foreign CRM IDs
+8001	989202c706	pipelines/quality-report.yml:37	🔍 Separate pool access for quality reports
+8000	d56d092bb5	Core/AlertManager.Services/Integrations/CrmSourcesService.cs:523	🔍 CRM cleanup without the migration lock
+8000	8ff1a735c3	Core/AlertManager.Services/Integrations/MicrosoftContactsIntegrationService.cs:152	🔍 Client secret setup depends on token reads
+8000	d56d092bb5	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:798	🔍 Failed renewals hidden for expired deployments
+7999	e07d6558c5	Core/AlertManager.Services/Integrations/CrmSourcesService.cs:523	🔴 Orphaned credentials after CRM deletion
+7999	86a4932311	Core/AlertManager.Services/Integrations/MicrosoftContactsIntegrationService.cs:152	🔍 Secret rotation depends on token reads
+7998	7cc4f0ea05	pipelines/ci.yml:29	🔍 Migration replay needs a pool smoke test
+7997	2a28e7520a	pipelines/quality-report.yml:39	🔍 Separate pool validation for both jobs
+7995	d727fc3139	pipelines/ci.yml:27	🔍 Pool authorization before first run
+7994	c6ee394747	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:798	🔴 Token failures overwrite working deployments
+7994	d56d092bb5	Integrations/AlertManager.Integrations.MicrosoftEntraId/MicrosoftContactsGdapSecretMigration.cs:190	🔴 Migration discards newly saved credentials
+7994	c6ee394747	Core/AlertManager.Services/Integrations/MicrosoftContactsIntegrationService.cs:151	🔴 Failed app changes break contact sync
+7994	c6ee394747	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:987	🔍 Cached tokens outlast Contacts reauthorization
+7994	d56d092bb5	knowledge/code-index/functions.md:161	🔍 Generated function index still has drift
+7993	e07d6558c5	Core/AlertManager.Services/Integrations/MicrosoftContactsIntegrationService.cs:135	🔴 Mismatched credentials after overlapping setups
+7993	e07d6558c5	Core/AlertManager.Services/Common/TenantOperationsService.cs:159	🟡 Live credentials after tenant purge
+7993	5d573db6d4	Core/AlertManager.Services/Integrations/CrmSourcesService.cs:376	🟡 Incomplete credential cleanup on CRM deletion
+7993	e07d6558c5	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:134	🔍 Resync remediation stays in logs
+7993	e07d6558c5	Integrations/AlertManager.Integrations.MicrosoftEntraId/MicrosoftEntraIdIntegrationRepository.cs:70	🔍 Migration verifies only its own identity
+7993	e07d6558c5	knowledge/code-index/functions.md:101	🔍 Function inventory only partly refreshed
+7991	bddbd7a89d	Web/AlertManager.Api/Controllers/Messaging/TicketUpdateControllers/TicketUpdateController_AT.cs:182	🔍 Malformed identifiers bypass early rejection
+7991	ccc51fb3cc	Web/AlertManager.Api/Controllers/Messaging/TicketUpdateControllers/TicketUpdateController_AT.cs:167	🔍 Numeric IDs still fail note edits
+7990	914eb87a01	Web/AlertManager.Api/Controllers/RegistrationController.cs:87	🟡 Staging settings cannot reopen sign-up
+7990	914eb87a01	Web/AlertManager.Api/Controllers/RegistrationController.cs:53	🔍 Outdated public sign-up guide
+7990	914eb87a01	Tests/MspProcess.Tests/AuthServices/SelfSignUpClosedTests.cs:43	🔍 Missing invite-only response assertion
+7989	76f78a0c3f	Web/AlertManager.Api/Controllers/RegistrationController.cs:87	🟡 Registration ignores shared configuration
+7989	76f78a0c3f	Tests/MspProcess.Tests/AuthServices/SelfSignUpClosedTests.cs:43	🔍 Refusal response missing from tests
+7989	76f78a0c3f	Web/AlertManager.Api/Controllers/RegistrationController.cs:53	🔍 Outdated public sign-up documentation
+7988	c6ee394747	Integrations/AlertManager.Integrations.MicrosoftEntraId/MicrosoftContactsGdapSecretMigration.cs:172	🔴 Migration overwrites rotated Contacts credentials
+7988	c6ee394747	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Models/GdapHistoryPurgePolicy.cs:61	🔴 Date-only purge floor deletes evidence
+7988	c6ee394747	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:232	🔍 Missing secrets bypass tenant failure records
+7988	c6ee394747	knowledge/code-index/functions.md:101	🔍 Incomplete generated function index
+7987	5c4310932a	pipelines/deploy-all.yml:76	🔍 Staging deployment lacks runtime verification
+7986	c232600687	Core/AlertManager.Settings/settings.Staging.json:126	🟡 Staging attachment dialog blocked for existing installs
+7986	c232600687	Core/AlertManager.Settings/settings.Staging.json:107	🔍 Existing callbacks retain origin URLs
+7986	c232600687	Core/AlertManager.Settings/settings.Staging.json:119	🔍 Microsoft setup redirect registration
+7986	c232600687	Core/AlertManager.Settings/settings.Development.json:30	🔍 No in-repo readers for two URLs
+7985	6794fd2178	Core/AlertManager.Settings/settings.Staging.json:91	🔍 Password resets share the auth cutover
+7984	5c09390bfe	Core/AlertManager.Services/Integrations/MicrosoftContactsIntegrationService.cs:135	🔴 Credential loss on failed reauthorization
+7984	5c09390bfe	Integrations/AlertManager.Integrations.MicrosoftEntraId/MicrosoftContactsGdapSecretMigration.cs:141	🔴 Migration overwrites newly rotated credentials
+7984	5d573db6d4	Core/AlertManager.Services/Integrations/CrmSourcesService.cs:520	🟡 Contacts credentials survive tenant purge
+7984	5d573db6d4	Azure/MspProcess.Functions.MicrosoftGdapProcessor/Services/MicrosoftGdapProcessorService.cs:137	🔍 Missing credential check in resync
+7984	5d573db6d4	Azure/MspProcess.Functions.EscalationChecker/MicrosoftContactsGdapSecretMigrationFunction.cs:15	🔍 Migration timer missing from inventory
+7983	23c95182fc	Web/AlertManager.Api/Setup/Startup.cs:279	🔍 Client IP depends on hosting configuration
+7983	23c95182fc	Tests/MspProcess.Tests/AuthServices/RegistrationRateLimitsTests.cs:50	🔍 No request-level rate limit test
+7981	ab5bbb84a5	UnitTests/AlertManager.Tests/CrmTests/SyncroMspTests.cs:32	🔍 Lost SyncroMSP response regression coverage
+7980	ab5bbb84a5	UnitTests/AlertManager.Tests/CrmTests/SyncroMspTests.cs:31	🔍 Lost Syncro response-mapping coverage
+7978	c25c5b0a51	Web/AlertManager.Api/Middleware/AnonymousBodyLoggingMiddleware.cs:127	🔍 Full webhook buffering beyond log cap
+7978	c25c5b0a51	Web/AlertManager.Api/Middleware/AnonymousBodyLoggingMiddleware.cs:68	🔍 Wrong log status for oversized webhooks
+7978	c25c5b0a51	Web/AlertManager.Api/Setup/Startup.cs:138	🔍 Body logging settings bypass shared schema
+7975	53a52e0e38	Web/MspProcess.MsAuthenticatorSetuper/Services/MSGraphService.cs:165	🟡 Orphaned credentials after rejected setup
+7975	53a52e0e38	Web/AlertManager.Api/PublicControllers/MsAuthSetupController.cs:33	🔍 AU API-only deployment breaks onboarding
+7975	53a52e0e38	Web/AlertManager.Api/PublicControllers/MsAuthSetupController.cs:33	🔍 Outdated Authenticator callback documentation
+7975	53a52e0e38	Tests/MspProcess.Tests/MsAuthenticatorSetuper/MsAuthSetupRequestTests.cs:54	🔍 Onboarding error redirect untested
+7971	894f263ab5	Core/AlertManager.Services/Common/VerificationSettingService.cs:279	🔍 Outdated anonymous verification access documentation
+7970	788c475457	Web/AlertManager.Api/Attributes/PublicApiKeyRequired.cs:49	🔴 Vault-configured tenants remain locked out
+7970	788c475457	Web/AlertManager.Api/Attributes/PublicApiKeyRequired.cs:73	🔍 Public API documentation still says disabled
+7969	fff06c7f25	Web/AlertManager.Api/Attributes/PublicApiKeyRequired.cs:17	🟡 Knowledge base still documents live Public API auth
+7968	3101891a30	Web/AlertManager.Api/Attributes/PublicApiKeyRequired.cs:16	🔍 Knowledge base retains obsolete authentication flow
+7967	938e9de319	Core/AlertManager.Settings/settings.json:20	🔴 Existing scheduling links lose their requests
+7964	13f7848fab	Core/AlertManager.Services/JitAccessServices/TemporaryAccountJitAccessStrategy.cs:390	🔴 Successful create can leave an orphan account
+7964	65cbe8ceac	Core/AlertManager.Services/JitAccessServices/TemporaryAccountJitAccessStrategy.cs:535	🔴 Throttled role assignments outlive activation budget
+7964	65cbe8ceac	Core/AlertManager.Models/JitAccessModels/JitGrantActivationModels.cs:39	🟡 Valid customer GUID formats cannot activate
+7961	c4235a886a	Core/AlertManager.Services/Integrations/CrmCompaniesSyncService.cs:51	🔍 Synced-only company requests include unsynced results
+7959	b958abfb82	Tests/MspProcess.Tests/AuthServices/AccountSessionGuardTests.cs:211	🔍 OpenIddict rejection lacks pipeline coverage
+7958	698a469677	Tests/MspProcess.Tests/AuthServices/InviteUserServiceCreateUserTests.cs:476	🔍 Concurrency test uses the request’s transaction
+7958	698a469677	Core/AlertManager.Services/TenantUsers/InviteUserService.cs:233	🔍 Billing errors follow committed registration
+7957	4a55df0865	Core/AlertManager.Services/TenantUsers/InviteUserService.cs:233	🔍 Billing failure after committed registration
+7955	2f867c5154	Tests/MspProcess.Tests/AuthServices/InviteUserServiceCreateUserTests.cs:24	🟡 Invitation tests miss their feature folder
+7955	2f867c5154	Core/AlertManager.Services/AuthServices/PasswordResetLink.cs:26	🔍 Custom-domain resets fall back to the platform
+7954	b904d32fad	Tests/MspProcess.Tests/ApiKeys/RequireApiKeyAttributeTests.cs:120	🟡 Authorization cases lose required test names
+7953	cadcfdea50	Core/AlertManager.Services/TenantUsers/InviteUserService.cs:131	🔍 Resend modes disagree on requested role
+7953	cadcfdea50	Core/AlertManager.Services/TenantUsers/InviteUserService.cs:131	🔍 Bulk invitation delivery remains unobserved
+7952	0f5fd07c41	Core/AlertManager.Services/TenantUsers/InviteUserService.cs:197	🟡 Reinvited former users cannot register
+7952	0f5fd07c41	Core/AlertManager.Services/TenantUsers/InviteUserService.cs:204	🟡 Role change on re-invite is silently lost
+7949	b4bcba1101	DataAccess/AlertManager.DataAccess.CosmosDb/CosmosDbContext.cs:75	🟡 Cosmos connection guide remains outdated
+7947	c99cef89e5	Tests/MspProcess.Tests/Logging/CustomEventLoggerTests.cs:88	🟡 Processor test lacks a method name
+7946	3e45c7ad2e	Core/AlertManager.Services/Integrations/Microsoft/MicrosoftJitGraphClient.cs:691	🔴 Graph responses leak on every call
+7946	3e45c7ad2e	Core/AlertManager.Services/Integrations/Microsoft/MicrosoftJitGraphClient.cs:948	🔴 Unusable pass accepted as successful activation
+7946	3e45c7ad2e	Core/AlertManager.Services/JitAccessServices/JitProvisioningService.cs:391	🟡 Concurrent activation conflict leaves grant stuck in Provisioning
+7946	3e45c7ad2e	Core/AlertManager.Services/JitAccessServices/TemporaryAccountJitAccessStrategy.cs:435	🟡 Account-creation timeout can leave an unrecorded account
+7946	96ab5a136b	Core/AlertManager.Services/Integrations/Microsoft/MicrosoftJitGraphClient.cs:278	🟡 Role assignment history stops at first page
+7946	3e45c7ad2e	Web/AlertManager.Api/Controllers/JitGrantsController.cs:77	🟡 New JIT routes absent from code index
+7945	5b25ad37f8	knowledge/log.md:6	🔍 Repeated date lacks a second entry
+7943	72aae50160	Integrations/AlertManager.Integrations.GenericIntegration/Helpers/ApiClient.cs:97	🔴 SMS notes disappear from the query
+7943	72aae50160	UnitTests/AlertManager.Tests/GenericRequestPipelines/AutotaskBatchingTests.cs:27	🟡 New tests bypass required naming convention
+7943	72aae50160	Integrations/AlertManager.Integrations.GenericIntegration/Models/RequestExecutor.cs:287	🔍 Batches do not follow result pages
+7941	9d999d9d3c	Core/AlertManager.Services/PublicIntegrationServices/HelpDeskAiAssistService.cs:595	🔴 Failed fallback email reports success
+7941	9d999d9d3c	Core/AlertManager.Models/Notifications/NotificationModels/EmailNotificationModel.cs:42	🔍 Queued delivery does not carry blind copies
+7941	9d999d9d3c	Core/AlertManager.Models/HelpdeskAiAssistantModels/HelpdeskAiAssistantModel.cs:259	🔍 Older ticket assistants can fail unrelated edits
+7940	3346bd3fd5	knowledge/log.md:6	🔍 Repeated knowledge-log date heading
+7937	2f624eea0d	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/BookingService.cs:1	🔴 Project-ticket refusal notes go to the service ticket endpoint
+7937	2f624eea0d	Connectors/AlertManager.ScheduleAssist.Connectors/Calendar/ConnectWiseCalendarService.cs:524	🔴 Project schedule types leak across connections
+7937	2f624eea0d	Connectors/AlertManager.ScheduleAssist.Connectors/Calendar/ConnectWiseCalendarService.cs:536	🔴 Missing project type mislinks schedule entries
+7937	2f624eea0d	Connectors/AlertManager.ScheduleAssist.Connectors/Calendar/ConnectWiseCalendarService.cs:284	🔴 Service entries masquerade as project twins
+7937	2f624eea0d	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/SchedulingRequestService.cs:832	🟡 Project booking links open service tickets
+7937	2f624eea0d	Integrations/AlertManager.Integrations.ConnectWise/ConnectwiseIntegrationRepository.cs:8385	🟡 Unmapped boards report successful status writes
+7936	37ac3ec20c	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Models/ScheduleAssist/SchedulingRequestModel.cs:48	🟡 Booked request detail lacks manage link
+7935	a6178dd3ab	Tests/MspProcess.Tests/SecureAgentServices/PasswordRotationServicePolicyPreviewTests.cs:24	🔍 Three tests depart from naming convention
+7934	f4aa88f2e9	Connectors/AlertManager.ScheduleAssist.Connectors/Calendar/GoogleCalendarService.cs:125	🔴 Organization Google calendars cannot authenticate
+7934	f4aa88f2e9	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/GoogleOrgConnectService.cs:577	🟡 Disconnected mappings block Workspace changes
+7934	f4aa88f2e9	Web/AlertManager.Api/Controllers/CalendarConnectionsController.cs:169	🟡 Schedule Assist code index remains stale
+7934	f4aa88f2e9	Connectors/AlertManager.ScheduleAssist.Connectors/Calendar/GoogleCalendarService.cs:1120	🔍 Per-calendar free/busy errors remain unhandled
+7933	99ee375e0d	Tests/MspProcess.Tests/GenericIntegration/GenericRequestDataProviderSecretValueTests.cs:44	🟡 Two tests lack required name segments
+7932	cee7047998	Integrations/AlertManager.Integrations.GenericIntegration/Integrations/AutotaskTicketProvider.cs:30	🔍 Filled input values still enter serialized output
+7929	745cf14457	Integrations/AlertManager.Integrations.GenericIntegration/Integrations/AutotaskEquipmentReceivedTicketUpdater.cs:173	🔴 Unreceived tickets advance after truncated query
+7929	21484879a5	DataAccess/AlertManager.DataAccess.Sql/Migrations/20261105104504_MSPPROC19312SeedEquipmentReceivedPipeline.cs:47	🔴 Rollback deletes a preexisting pipeline
+7927	c24ea0aae9	Core/AlertManager.Services/AuthServices/UserService.cs:1181	🔴 Bulk delete loses surviving users' permissions
+7927	c24ea0aae9	Core/AlertManager.Services/Common/TenantTimeZones.cs:21	🔍 British Columbia depends on host tzdata
+7927	20b760812f	Tests/MspProcess.Tests/ScheduleAssist/MicrosoftCalendarGraphEventTimesTests.cs:9	🔍 New tests use inconsistent names
+7925	6f4f96a29f	Core/AlertManager.Services/AuthServices/UserService.cs:1181	🔴 Failed bulk delete strips surviving users' permissions
+7925	6f4f96a29f	Tests/MspProcess.Tests/AuthServices/UserServiceBulkDeleteTenantScopeTests.cs:252	🔍 Tests bypass the configured rights cascade
+7924	5e1aa795cc	Core/AlertManager.Services/JitAccessServices/JitGrantService.cs:240	🔴 Concurrent grant transitions corrupt history
+7924	5e1aa795cc	Core/AlertManager.Services/ClientPortalServices/Client/Services/ClientPortalAtTicketService.cs:500	🟡 Autotask ticket checks stop at 50 matches
+7924	5e1aa795cc	Azure/MspProcess.Functions.TimeTriggeredHandler/Starter.cs:149	🔍 Client portal administrator notifications removed
+7923	c255c09242	Core/AlertManager.Services/ClientPortalServices/Client/Services/ClientPortalChatService.cs:282	🔴 Long messages create orphaned tickets
+7923	c255c09242	Core/AlertManager.Services/ClientPortalServices/Client/Services/ClientPortalChatService.cs:871	🔍 Duplicate description can remain in PSA notes
+7920	7c08694a31	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/PsaEntryRefusalAlertService.cs:99	🔴 Failed email preparation silences admin alerts
+7920	7c08694a31	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/PsaEntryRefusalAlertService.cs:77	🟡 Concurrent refusals send duplicate admin emails
+7920	bcab1f7b23	Modules/ScheduleAssist/AlertManager.Modules.ScheduleAssist.Internal/Services/ScheduleAssist/BookingService.cs:6944	🟡 Unresolved PSAs suppress each other's alerts
+7917	ec78383fd4	Integrations/AlertManager.Integrations.MicrosoftTeams/Services/AlphaTeamsActivityHandler.cs:113	🔴 Failed Teams replies cannot be retried
+7917	ec78383fd4	Core/AlertManager.Alpha/Teams/AlphaTeamsAccess.cs:133	🟡 Australian Pro users appear on Base
+7917	ec78383fd4	Web/AlertManager.Api/Controllers/Alpha/AlphaTeamsController.cs:14	🟡 Teams endpoint missing from knowledge index
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookFloodStore.cs:40	🔴 Oversized webhook bypasses hourly budget
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookWriteBudget.cs:42	🔴 New webhooks overtake delayed writes
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookWriteBudget.cs:59	🔴 Logging failure cancels reserved delay
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/EventBus/Handlers/TriageTicketHandler.cs:21	🔴 Ordinary stale webhooks reach triage
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/Configurations.cs:43	🟡 New service absent from required indexes
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/Starter.cs:65	🔍 Failed scheduling retains reserved capacity
+7915	63512c401e	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookWriteBudget.cs:69	🔍 Large budget setting can overflow bytes
+7914	f6c723fb40	Core/AlertManager.Alpha/Docs/Lexful/LexfulDocAdapter.cs:104	🔴 Failed Lexful reads skip documents indefinitely
+7914	f6c723fb40	Core/AlertManager.Alpha/Psa/Adapters/ConnectWise/ConnectWiseMapper.cs:45	🔴 "My tickets" misses ConnectWise tickets synced before this change
+7914	f6c723fb40	Core/AlertManager.Alpha/Tools/Psa/Read/GetAgreementCoverageTool.cs:62	🟡 Agreement coverage lists only fifty agreements
+7914	f6c723fb40	Core/AlertManager.Services/PsaUserSync/CrmUsersPsaSyncService.cs:683	🟡 Auto-match duplicates an existing PSA link
+7914	f6c723fb40	Core/AlertManager.Alpha/Docs/Tools/LexfulDocWrites.cs:569	🟡 Lexful writes miss later asset types
+7914	f6c723fb40	Core/AlertManager.Alpha/Psa/Gateway/Manifests/PsaGatewayBuiltInRows.cs:108	🔍 Gateway scope differs from PR description
+7914	f6c723fb40	Core/AlertManager.Alpha/Psa/Access/PsaReadScopeFactory.cs:51	🔍 Technician scope has no read caller
+7914	f6c723fb40	Web/AlertManager.Api/Controllers/Alpha/AlphaPsaAccessController.cs:38	🔍 Structural changes lack index regeneration
+7913	182f65e420	Core/AlertManager.Services/AuthServices/UserService.cs:1181	🔴 Failed bulk deletion strips surviving users' permissions
+7913	182f65e420	Core/AlertManager.Services/Common/TenantTimeZones.cs:10	🔴 British Columbia Outlook events shift in winter
+7913	182f65e420	Core/AlertManager.Services/Common/TenantSettingsService.cs:238	🔍 Tenant timezone documentation needs updating
+7913	182f65e420	Tests/MspProcess.Tests/Settings/TenantTimeZonesTests.cs:57	🔍 Winter offset test depends on host tzdata
+7911	f45123b3df	Core/AlertManager.Settings/settings.Development.json:25	🔍 Elasticsearch override has no visible consumer
+7910	f45123b3df	Core/AlertManager.Settings/settings.Development.json:35	🔍 Two hostname overrides lack code consumers
+7909	a50de51d6a	Core/AlertManager.Services/TicketTriage/TicketTriageService.cs:662	🔴 Action options break log filtering
+7909	a50de51d6a	Core/AlertManager.Services/TicketTriage/TicketTriageService.cs:560	🔍 Every log page loads all configurations
+7907	c9a2046232	Integrations/AlertManager.Integrations.SuperOps/SuperOpsIntegrationRepository.cs:355	🟡 SuperOps probe errors disappear on fallback failure
+7907	c9a2046232	Integrations/AlertManager.Integrations.SyncroMsp/Helpers/ApiClient.cs:72	🔍 Syncro Alpha reads bypass response logging
+7907	c9a2046232	Integrations/AlertManager.Integrations.ServiceNow/ServiceNowIntegrationRepository.cs:135	🔍 ServiceNow warnings have unknown HTTP status
+7906	cf0322ecc4	Core/AlertManager.Services/JitAccessServices/JitPolicyService.cs:518	🔴 Undelegated customers pass policy scope changes
+7906	cf0322ecc4	Core/AlertManager.Services/JitAccessServices/JitPolicyService.cs:162	🔍 Groups-only writes still read discovery
+7905	c78250fd61	Core/AlertManager.Services/AuthServices/SsoHandoffConfirmSessionService.cs:152	🟡 Transient cache failures strand sign-in sessions
+7905	c78250fd61	Core/AlertManager.Services/AuthServices/SsoHandoffConfirmSessionService.cs:123	🟡 Numeric provider values pass validation
+7905	c78250fd61	Web/AlertManager.Api/Controllers/SsoHandoffConfirmSessionController.cs:23	🟡 New sign-in endpoints absent from code index
+7905	c78250fd61	Tests/MspProcess.Tests/AuthServices/SsoHandoffConfirmSessionControllerTests.cs:16	🟡 New auth tests omit scenario names
+7905	c78250fd61	Tests/MspProcess.Tests/AuthServices/SsoHandoffConfirmSessionServiceTests.cs:300	🔍 Lock expiry lacks test coverage
+7902	2e870469c4	Core/AlertManager.Services/AuthServices/SsoHandoffConfirmSessionService.cs:142	🔴 Redis failures strand sign-in sessions
+7902	e5f56052aa	Core/AlertManager.Services/AuthServices/SsoHandoffConfirmSessionService.cs:122	🟡 Unsupported numeric providers enter handoffs
+7902	e5f56052aa	Web/AlertManager.Api/Controllers/SsoHandoffConfirmSessionController.cs:23	🟡 New sign-in routes absent from index
+7901	faa86e40e1	Azure/MspProcess.Functions.PsaWebHookProcessor/Starter.cs:51	🔴 Healthy webhook sources hit flood limits early
+7901	a25c9f2788	Azure/MspProcess.Functions.PsaWebHookProcessor/Services/TicketTriageRuleDirectory.cs:33	🔴 New triage rules miss incoming webhooks
+7900	77472fecd0	Tests/MspProcess.Tests/TicketTriage/TicketTriageActionsFactoryTests.cs:80	🟡 Variant test lacks expected-result suffix
+7897	15c6e86c98	Azure/MspProcess.Functions.PsaWebHookProcessor/Starter.cs:58	🔴 Failed starts exhaust webhook capacity
+7897	15c6e86c98	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookWriteBudget.cs:58	🔴 Source lookup failure bypasses write cap
+7897	15c6e86c98	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookWriteBudget.cs:40	🔴 Hourly write cap misses hour boundaries
+7897	15c6e86c98	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookWriteBudget.cs:79	🟡 Budget drops go unreported after delays
+7897	15c6e86c98	Azure/MspProcess.Functions.PsaWebHookProcessor/FloodGuard/PsaWebHookFloodStore.cs:42	🔍 One oversized callback exceeds the cap
+7897	15c6e86c98	Azure/MspProcess.Functions.PsaWebHookProcessor/Configurations.cs:43	🔍 Regenerate the service index

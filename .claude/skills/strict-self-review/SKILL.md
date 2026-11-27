@@ -103,7 +103,9 @@ it your conclusions or this file's examples as "already checked".
 **Use the full brief every time, never narrow questions.** On #8011 three
 passes with hand-picked questions each found new defects and still missed
 what Devin found, because nobody asked about column limits or what each
-PSA really returns. The brief must require, in this order:
+PSA really returns. Run the review with the `pr-review` skill (one
+reviewer over the blast radius + one validator); do not hand-write
+reviewer prompts. Its finders must also cover, in this order:
 1. sections 2.1-2.7 tracing, each with a log;
 2. a **provider matrix** whenever code consumes an integration interface:
    one row per implementation (AT, CW, Halo, Freshservice, Kaseya,
@@ -115,6 +117,10 @@ PSA really returns. The brief must require, in this order:
    nullability and encoding (HTML email bodies);
 4. the section 3 checklist;
 5. tests that mock a dependency differently from its real behavior.
+
+**Fix the whole class.** When Devin or the reviewer names some providers
+or callers, fix and test all of them (#8011 company fixed for CW/AT only
+came back on #8015 for Syncro, SuperOps and the AT name).
 
 **After fixing, re-trace, don't patch.** A fix is a new diff: rerun the
 section 2 tracing for every file the fix touched before the next reviewer
