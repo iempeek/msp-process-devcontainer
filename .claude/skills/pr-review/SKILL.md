@@ -51,6 +51,14 @@ one for every provider, and every reader of that value (permission and
 company filters, settings lookups keyed by it, search, emails) must still
 work when it is null.
 
+When a change makes a path reachable that was not before (an access check
+now passes, a fallback now returns data), read every field that path
+returns: it was never exercised (#8017: Autotask contacts opened for
+restricted technicians had no `ContactId`). A value's destinations include
+what is SENT (SMS, email, push, notes), not only columns: cut or encode it
+once at the source, not per sink (#8017: name cut for the DB, full 250
+chars in the SMS).
+
 **L2 Partial failure and concurrency** (Devin's largest red group).
 For each multi-step operation: failure/timeout/cancel after EACH step -
 what state is left, is it reported as success, was a working value
@@ -76,6 +84,11 @@ limits; HTML/encoding where a value lands in a body.
   undisposed responses.
 - Tests reach the claimed path; mocks behave like the real implementation
   (status codes, null vs error, truncated lists).
+- Refactor parity: when code moves into a shared helper, every input the
+  old code tolerated (null lists, missing fields, short-circuited `??`
+  that never read a list) must still be tolerated - diff old vs new per
+  caller (#8017: shared Kaseya builder enumerated lists the old
+  `custom ?? list.First()` never touched, null lists blocked sends).
 - Quality: duplicated logic that should be one helper, mappers for the
   same endpoint that disagree, dead code, misleading names, needless
   allocations, comments (repo rule: none), StyleCop/CLAUDE.md rules with
