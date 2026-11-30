@@ -64,7 +64,7 @@ install_apt_toolbox() {
   fi
   sudo apt-get update -qq
   sudo apt-get install -y -qq --no-install-recommends \
-    ripgrep fd-find fzf jq bat tree \
+    ripgrep fd-find fzf jq bat tree gh \
     less procps htop unzip zip \
     build-essential pkg-config \
     sqlite3 shellcheck moreutils tmux \
