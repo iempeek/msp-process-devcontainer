@@ -149,6 +149,9 @@
     // Azure CLI login, kept across container rebuilds.
     "source=mspprocess-azure,target=/root/.azure,type=volume",
 
+    // GitHub CLI login (`gh auth login`), kept across container rebuilds.
+    "source=mspprocess-gh,target=/root/.config/gh,type=volume",
+
     // pnpm content-addressable store on a NAMED volume, not under the workspace
     // bind mount: on macOS (virtiofs) pnpm's parallel copies of one store file
     // into many node_modules paths fail with ESTALE ("Unknown system error
