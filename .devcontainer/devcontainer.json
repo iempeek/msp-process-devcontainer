@@ -65,7 +65,8 @@
       // ID is on the extension page under "Unique Identifier"
       "extensions": [
         "ms-dotnettools.csharp",
-        "anthropic.claude-code"
+        "anthropic.claude-code",
+        "dbaeumer.vscode-eslint"
       ],
       "settings": {
         // NO OmniSharp. `dotnet.server.useOmnisharp` used to be forced on here,
@@ -76,7 +77,14 @@
 
         // Editor TypeScript = the main app's (5.x), not VS Code's bundled TS 6,
         // which flags every tsconfig `baseUrl` as deprecated.
-        "typescript.tsdk": "mspprocess-ui/Web/AlertManager.Web/node_modules/typescript/lib"
+        "typescript.tsdk": "mspprocess-ui/Web/AlertManager.Web/node_modules/typescript/lib",
+
+        // Each frontend app has its own .eslintrc with `project: './tsconfig.json'`.
+        // ESLint resolves that from its working directory, which defaults to the
+        // workspace root, so every file failed with "Cannot read file
+        // .../msp-process-devcontainer/tsconfig.json". `auto` runs ESLint from the
+        // nearest folder that holds a package.json/.eslintrc, i.e. the app folder.
+        "eslint.workingDirectories": [{ "mode": "auto" }]
       }
     }
   },
