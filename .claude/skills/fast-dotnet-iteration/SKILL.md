@@ -54,10 +54,22 @@ recompile; private/body changes do not.
 
 - One normal build of the test project (`dotnet build Tests/MspProcess.Tests`),
   which also rebuilds every dependent of what you changed.
-- One wider test run over the areas the change touches.
+- One wider test run over the areas the change touches: a `--filter` built
+  from the blast radius (the changed classes, their callers, the contracts
+  they implement), not the whole project.
 - Run both in the background (`run_in_background`), not with a foreground
   timeout - a timed-out foreground build is killed and leaves orphaned
   MSBuild nodes behind.
+
+Never run the whole `Tests/MspProcess.Tests` project locally (no filter).
+It holds ~21,000 tests in ~1,400 fixtures and takes 15+ minutes; a test
+that waits on a real network call can hang it for half an hour. The PR CI
+pipeline runs the full suite. This overrides the "full build/test once at
+the end" line in `MSPProcess/CLAUDE.md`: the full *build* is the gate, the
+full *test run* is CI's.
+
+Never rebuild the test project while a test run is in progress - the run
+then mixes old and new assemblies and its result means nothing.
 
 ## Branches
 
@@ -93,5 +105,5 @@ apps. Keep the user's backend (`AlertManager.Api` on :5000) and frontend
 ## Report
 
 When you report test results, state what was built (`--no-dependencies`
-list or full), the filter, and the counts. Do not claim a full run when
-only the inner loop ran.
+list or full), the filter, and the counts, and say that the full suite is
+left to CI. Do not claim a full run when only the inner loop ran.
