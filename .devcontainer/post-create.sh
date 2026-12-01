@@ -265,15 +265,16 @@ install_python() {
 # -----------------------------------------------------------------------------
 
 # Browser for the `playwright` MCP server (.mcp.json), which is how an agent
-# looks at the running frontend. The MCP package itself ships NO browser - it
-# drives an installed one, and its default is the Chrome *channel*, i.e. a real
-# system Chrome installed through apt (not a download into ~/.cache).
-# Preinstalled here so the first MCP call doesn't stall on a several-hundred-MB
-# install. `sudo npx` can't see the nvm-managed node, hence the explicit PATH.
+# looks at the running frontend. The MCP package ships no browser. Google Chrome
+# has no Linux arm64 build (Apple Silicon hosts), so install Playwright's own
+# Chromium, with the exact Playwright version the current @playwright/mcp
+# depends on - a different version expects a different Chromium revision and
+# the MCP would not find it. `sudo npx` can't see the nvm-managed node, hence
+# the explicit PATH.
 install_playwright_browser() {
-  command -v google-chrome >/dev/null 2>&1 && return 0
-  sudo -E env "PATH=$PATH" npx --yes playwright@latest install --with-deps chrome
-  google-chrome --version
+  local playwright_version
+  playwright_version="$(npm view @playwright/mcp@latest dependencies.playwright)"
+  sudo -E env "PATH=$PATH" npx --yes "playwright@${playwright_version}" install --with-deps chromium
 }
 
 # =============================================================================
@@ -295,7 +296,7 @@ main() {
   run_optional "uv (python package manager)"        install_uv
   run_optional "python (uv-managed, global)"        install_python
   install_quality_gate_scanners
-  run_optional "chrome (for the playwright MCP)"    install_playwright_browser
+  run_optional "chromium (for the playwright MCP)"  install_playwright_browser
 
   if [ "${#FAILED_OPTIONAL[@]}" -gt 0 ]; then
     echo ""
