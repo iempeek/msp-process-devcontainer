@@ -1,6 +1,6 @@
 ---
 name: fast-dotnet-iteration
-description: Build and test the MSPProcess backend fast while iterating. Use before every `dotnet build` / `dotnet test` in MSPProcess, when a build or test run is slow, and when switching between staging- and develop-based branches. Replaces full-solution rebuilds after each edit with incremental per-project builds and narrow test filters; one full build only before commit.
+description: Build and test the MSPProcess backend fast while iterating. Use before every `dotnet build` / `dotnet test` in MSPProcess, when a build or test run is slow, and when switching between staging- and develop-based branches. Replaces full-solution rebuilds after each edit with incremental per-project builds and narrow test filters; no full build locally, PR CI does it.
 ---
 
 # Fast .NET iteration (MSPProcess)
@@ -50,23 +50,28 @@ compile of the test project - it is the most expensive step. A change to a
 public signature in a referenced project forces the test project to
 recompile; private/body changes do not.
 
-## Gate (once, before asking to commit)
+## Before commit: no local gate build
 
-- One normal build of the test project (`dotnet build Tests/MspProcess.Tests`),
-  which also rebuilds every dependent of what you changed.
-- One wider test run over the areas the change touches: a `--filter` built
-  from the blast radius (the changed classes, their callers, the contracts
-  they implement), not the whole project.
-- Run both in the background (`run_in_background`), not with a foreground
-  timeout - a timed-out foreground build is killed and leaves orphaned
-  MSBuild nodes behind.
+Full builds, the full test suite and full frontend typechecks are the PR
+pipelines' job, not ours. Each one costs many minutes and a lot of tokens
+(2026-12-08: a gate build of the test project plus a full `tsc --noEmit`
+of AlertManager.Web after a staging merge, both stopped by the user).
 
-Never run the whole `Tests/MspProcess.Tests` project locally (no filter).
-It holds ~21,000 tests in ~1,400 fixtures and takes 15+ minutes; a test
-that waits on a real network call can hang it for half an hour. The PR CI
-pipeline runs the full suite. This overrides the "full build/test once at
-the end" line in `MSPProcess/CLAUDE.md`: the full *build* is the gate, the
-full *test run* is CI's.
+- Code changed: build only the touched projects with `--no-dependencies`
+  (inner loop above) and run `dotnet test --no-build --filter` on the test
+  classes for the touched code and its direct callers. That is the whole
+  local check.
+- Merge, rebase or conflict resolution with no new logic: no build and no
+  tests. Check `git grep` for references to removed types/members, commit,
+  and let PR CI build.
+- Frontend: never `tsc --noEmit` over a whole app (15-25 min). At most
+  lint/typecheck the changed files, or run `vitest run <file>` for a
+  touched test.
+- Never run the whole `Tests/MspProcess.Tests` project (~21,000 tests,
+  15+ min, can hang on network calls). This overrides the "full build/test
+  once at the end" line in `MSPProcess/CLAUDE.md`.
+- Don't start builds in the background "just in case" and don't poll long
+  jobs. In the report say what ran and that the rest is left to CI.
 
 Never rebuild the test project while a test run is in progress - the run
 then mixes old and new assemblies and its result means nothing.
