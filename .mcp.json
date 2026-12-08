@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--headless",
+        "--browser",
+        "chromium"
+      ],
+      "comment": "Browser for looking at the locally-running frontend from a session opened at the workspace root (MSPProcess/.mcp.json only applies to sessions opened in the backend checkout). --headless because there is no display. --browser chromium because Google Chrome has no Linux arm64 build; post-create.sh installs the Chromium revision this MCP version expects."
+    }
+  }
+}
